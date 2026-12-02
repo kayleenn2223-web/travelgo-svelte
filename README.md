@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # TravelGO — Secluded Wilderness Retreats
 
 A responsive, dark-luxury single-page travel & hospitality web application built with **SvelteKit (Svelte 5 Runes)** and **Tailwind CSS v4**. The experience flows continuously across four integrated sections with smooth anchor navigation, scroll-triggered reveals, interactive lodge filtering, a custom dark topographic map, and a reactive reservation calculator.
@@ -79,3 +80,6 @@ static/
 1. **CSS Keyframes (`src/lib/styles/animations.css`)**: Hero entrance animations (`sylvan-fade-up`, `sylvan-fade-in`) and the floating scroll cue (`sylvan-float-arrow`) use GPU-friendly `opacity` and `transform` properties only.
 2. **Intersection Observer Action (`src/lib/utils/reveal.js`)**: Any element tagged with `use:reveal={{ delay: 100 }}` remains hidden until intersecting the viewport, animates in once, and unobserves itself immediately so animations do not replay unnecessarily.
 3. **Accessibility (`prefers-reduced-motion`)**: Both `reveal.js` and `animations.css` disable scroll-reveal transitions, parallax motion, and smooth scrolling when the user's OS prefers reduced motion.
+=======
+# travelgo-svelte
+>>>>>>> 322d33501ec2e133bcd81ce60e08df148affdb9d
