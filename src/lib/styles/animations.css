@@ -1,0 +1,166 @@
+/*
+ * TravelGO — Luxury Motion, Crossfade, Slide-In & Scrollbar Utilities
+ *
+ * Motion principles:
+ * - Hardware-accelerated CSS transforms (`will-change: transform, opacity`).
+ * - Supports directional scroll reveals (up, left -50px, right +50px).
+ * - Full `prefers-reduced-motion: reduce` support.
+ */
+
+@keyframes sylvan-float-arrow {
+	0%,
+	100% {
+		transform: translateY(0);
+		opacity: 0.65;
+	}
+	50% {
+		transform: translateY(6px);
+		opacity: 1;
+	}
+}
+
+.animate-scroll-cue {
+	animation: sylvan-float-arrow 2.4s ease-in-out infinite;
+}
+
+/* Metallic gold text shimmer accent */
+.text-gold-gradient {
+	background: linear-gradient(135deg, #e2c58d 0%, #c5a059 55%, #9f7c3c 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+/* Scroll-triggered element reveal variants controlled by Intersection Observer */
+.reveal-hidden,
+.reveal-hidden-left,
+.reveal-hidden-right {
+	opacity: 0;
+	transition:
+		opacity 750ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+		transform 750ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+	will-change: transform, opacity;
+}
+
+.reveal-hidden {
+	transform: translate3d(0, 26px, 0) scale(0.988);
+}
+
+.reveal-hidden-left {
+	transform: translate3d(-50px, 0, 0);
+}
+
+.reveal-hidden-right {
+	transform: translate3d(50px, 0, 0);
+}
+
+.reveal-visible {
+	opacity: 1;
+	transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Guest Review rating star & score staggered scale/fade transition */
+.review-pop-hidden {
+	opacity: 0;
+	transform: scale(0.95);
+	transition:
+		opacity 550ms cubic-bezier(0.22, 1, 0.36, 1) var(--pop-delay, 0ms),
+		transform 550ms cubic-bezier(0.22, 1, 0.36, 1) var(--pop-delay, 0ms);
+	will-change: transform, opacity;
+}
+
+.review-pop-visible {
+	opacity: 1;
+	transform: scale(1);
+}
+
+/* Scroll-driven Section Crossfade (Enter from below -> Active -> Fade out above) */
+.section-crossfade {
+	transition:
+		opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+		transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+	will-change: transform, opacity;
+}
+
+.section-crossfade-entering {
+	opacity: 0;
+	transform: translate3d(0, 22px, 0);
+}
+
+.section-crossfade-active {
+	opacity: 1;
+	/* `transform: none` preserves `position: sticky` behavior on child sidebars */
+	transform: none;
+}
+
+.section-crossfade-exiting {
+	opacity: 0.12;
+	transform: translate3d(0, -20px, 0);
+}
+
+/* Custom sleek horizontal scrollbar for snap carousels */
+.sylvan-carousel-scroll {
+	scrollbar-width: thin;
+	scrollbar-color: rgba(197, 160, 89, 0.45) rgba(255, 255, 255, 0.04);
+}
+
+.sylvan-carousel-scroll::-webkit-scrollbar {
+	height: 5px;
+}
+
+.sylvan-carousel-scroll::-webkit-scrollbar-track {
+	background: rgba(255, 255, 255, 0.04);
+	border-radius: 9999px;
+}
+
+.sylvan-carousel-scroll::-webkit-scrollbar-thumb {
+	background: rgba(197, 160, 89, 0.45);
+	border-radius: 9999px;
+}
+
+.sylvan-carousel-scroll::-webkit-scrollbar-thumb:hover {
+	background: rgba(197, 160, 89, 0.78);
+}
+
+/* Variable font helper for Google Material Symbols Outlined */
+.material-symbols-outlined {
+	display: inline-block;
+	width: 1em;
+	height: 1em;
+	line-height: 1 !important;
+	box-sizing: content-box;
+	overflow: hidden;
+	white-space: nowrap;
+	direction: ltr;
+	vertical-align: middle;
+}
+
+.icon-filled {
+	font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.icon-outlined {
+	font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto !important;
+	}
+
+	.animate-scroll-cue {
+		animation: none !important;
+	}
+
+	.reveal-hidden,
+	.reveal-hidden-left,
+	.reveal-hidden-right,
+	.review-pop-hidden,
+	.section-crossfade-entering,
+	.section-crossfade-exiting {
+		opacity: 1 !important;
+		transform: none !important;
+		transition: none !important;
+	}
+}

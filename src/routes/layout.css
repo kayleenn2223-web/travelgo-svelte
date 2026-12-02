@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@import '../lib/styles/animations.css';
+
+/*
+ * Tailwind CSS v4 Luxury Theme Configuration for TravelGO
+ * Anchored in deep obsidian (#0a0a0a), rich forest green (#0c1810),
+ * warm timber accents, and subtle metallic gold (#c5a059).
+ */
+@theme {
+	/* Luxury Obsidian, Forest & Metallic Gold Palette */
+	--color-obsidian: #0a0a0a;
+	--color-forest-obsidian: #0c1810;
+	--color-forest-deep: #0e2518;
+	--color-gold: #c5a059;
+	--color-gold-light: #e2c58d;
+	--color-muted-bronze: #c5a059;
+
+	/* Welcome Hero Midnight & Warm Timber Palette */
+	--color-deep-midnight: #0a0a0a;
+	--color-ocean-navy: #0c1810;
+	--color-muted-blue: #2b5770;
+	--color-slate-blue: #3d6b84;
+	--color-soft-white: #fcfefe;
+	--color-warm-wood: #5c2e28;
+	--color-terracotta: #915146;
+	--color-misty-grey: #a7b3ad;
+
+	/* Earthy Dark Luxury Tokens */
+	--color-dark-primary: #c5a059;
+	--color-dark-on-primary: #0a0a0a;
+	--color-dark-primary-container: #15281c;
+	--color-dark-on-primary-container: #9bb8a2;
+	--color-dark-secondary: #c5a059;
+	--color-dark-on-secondary: #0a0a0a;
+	--color-dark-secondary-container: #5c2e28;
+	--color-dark-on-secondary-container: #e2c58d;
+	--color-dark-background: #0a0a0a;
+	--color-dark-surface: #0a0a0a;
+	--color-dark-surface-earth: #0f1410;
+	--color-dark-surface-container-lowest: #070707;
+	--color-dark-surface-container-low: #101210;
+	--color-dark-surface-container: #141714;
+	--color-dark-surface-container-high: #1b201b;
+	--color-dark-surface-container-highest: #252b25;
+	--color-dark-on-surface: #f2ede4;
+	--color-dark-on-surface-variant: #b7bdb7;
+	--color-dark-outline: #7c857d;
+	--color-dark-outline-variant: #2c352d;
+	--color-dark-inverse-primary: #e2c58d;
+
+	/* Font Families */
+	--font-display: 'Cormorant Garamond', 'EB Garamond', serif;
+	--font-welcome: 'Cormorant Garamond', 'EB Garamond', serif;
+	--font-headline: 'EB Garamond', 'Cormorant Garamond', serif;
+	--font-title: 'Lato', sans-serif;
+	--font-body: 'Inter', 'Lato', sans-serif;
+	--font-inter: 'Inter', sans-serif;
+	--font-label: 'Inter', 'Lato', sans-serif;
+	--font-mono: 'Spline Sans Mono', monospace;
+
+	/* Spacing & Radii */
+	--spacing-gutter-xs: 4px;
+	--spacing-gutter-sm: 8px;
+	--spacing-gutter-md: 16px;
+	--spacing-gutter-lg: 24px;
+	--spacing-gutter-xl: 32px;
+	--spacing-section: 64px;
+	--spacing-page-margin: 32px;
+
+	--radius-sm: 4px;
+	--radius-md: 12px;
+	--radius-lg: 16px;
+	--radius-xl: 24px;
+}
+
+/* Custom dark luxury scrollbar */
+::-webkit-scrollbar {
+	width: 7px;
+}
+
+::-webkit-scrollbar-track {
+	background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+	background: rgba(197, 160, 89, 0.35);
+	border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: rgba(197, 160, 89, 0.65);
+}
